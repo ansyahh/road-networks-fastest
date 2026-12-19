@@ -34,18 +34,20 @@ def solve():
         # Heap entries pack (distance, node) into one int: node < 8192.
         count = 0
         total = 0
+        dist_local = dist
+        adj_local = adj
         while heap:
             key = pop(heap)
             u = key & 8191
             d = key >> 13
-            if d != dist[u]:
+            if d != dist_local[u]:
                 continue
             count += 1
             total += d
-            for w, v in adj[u]:
+            for w, v in adj_local[u]:
                 nd = d + w
-                if nd < dist[v]:
-                    dist[v] = nd
+                if nd < dist_local[v]:
+                    dist_local[v] = nd
                     push(heap, (nd << 13) | v)
         out.append(f"{count} {total}")
 
